@@ -19,13 +19,16 @@ pipeline{
         }
 
         stage('Install Dependencies'){
-            steps{
+            steps{ 
+               dir('React-Jenkins-Apps'){ 
+                sh "React-Jenkins-Apps"
                 sh "npm install"
                 echo "Dependencies installed successfully"
             }
         }
 
         stage('Build'){
+          dir('React-Jenkins-Apps'){ 
             steps{
                 sh "npm run build"
                 echo "Build successfull"
@@ -33,6 +36,7 @@ pipeline{
         }
         
         stage('Deploy'){
+           dir('React-Jenkins-Apps'){ 
             steps{
                 sh "sudo cp -r dist/* /var/www/html/"
                 sh "sudo systemctl restart nginx"
